@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"/Users/dakshnagpal/Desktop/Projects-using-code/Managerial AI Guidance Assistant/backend/data\")",
+      "Bash(mkdir -p \"/Users/dakshnagpal/Desktop/Projects-using-code/Managerial AI Guidance Assistant/backend/services\")",
+      "Bash(mkdir -p \"/Users/dakshnagpal/Desktop/Projects-using-code/Managerial AI Guidance Assistant/backend/routes\")",
+      "Bash(mkdir -p \"/Users/dakshnagpal/Desktop/Projects-using-code/Managerial AI Guidance Assistant/frontend/src/components\")",
+      "Bash(mkdir -p \"/Users/dakshnagpal/Desktop/Projects-using-code/Managerial AI Guidance Assistant/frontend/src/pages\")",
+      "Bash(venv/bin/python3 -c ' *)"
+    ]
+  }
+}

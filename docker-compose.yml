@@ -14,3 +14,25 @@ services:
       - "3000:80"
     depends_on:
       - backend
+  
+
+  # This is complete — nothing missing
+  # this is the quick-tunnel setuyp, which gives you a random url after deploying , everytime, it doesnt reuire your cf token
+
+  cloudflare-tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://frontend:80
+    depends_on:
+      - frontend
+  # cloudflare-tunnel:
+  #   image: cloudflare/cloudflared:latest
+  #   restart: unless-stopped
+  #   command: tunnel --no-autoupdate run
+  #   environment:
+  #     - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN}
+  #   depends_on:
+  #     - frontend
+## docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token {token_name}
+
+      

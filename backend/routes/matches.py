@@ -1,22 +1,37 @@
 import uuid
+import json
+import os
 from fastapi import APIRouter, HTTPException
 from models import AddMatchRequest
 
 router = APIRouter()
 
-from data.mock_matches import MOCK_MATCHES
+DATA_FILE = os.getenv("MATCHES_FILE", "/app/data/matches.json")
 
-_matches = list(MOCK_MATCHES)
+
+def _load():
+    if not os.path.exists(DATA_FILE):
+        from data.mock_matches import MOCK_MATCHES
+        _save(list(MOCK_MATCHES))
+    with open(DATA_FILE, "r") as f:
+        return json.load(f)
+
+
+def _save(matches):
+    os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
+    with open(DATA_FILE, "w") as f:
+        json.dump(matches, f, indent=2)
 
 
 @router.get("/matches")
 def get_matches():
-    return _matches
+    return _load()
 
 
 @router.get("/matches/{match_id}")
 def get_match(match_id: str):
-    match = next((m for m in _matches if m["id"] == match_id), None)
+    matches = _load()
+    match = next((m for m in matches if m["id"] == match_id), None)
     if not match:
         raise HTTPException(status_code=404, detail="Match not found")
     return match
@@ -24,6 +39,7 @@ def get_match(match_id: str):
 
 @router.post("/matches", status_code=201)
 def add_match(req: AddMatchRequest):
+    matches = _load()
     match_id = f"match_{uuid.uuid4().hex[:8]}"
     new_match = {
         "id": match_id,
@@ -46,5 +62,6 @@ def add_match(req: AddMatchRequest):
         "match_time": req.match_time,
         "match_playstyle": req.match_playstyle,
     }
-    _matches.append(new_match)
+    matches.append(new_match)
+    _save(matches)
     return new_match

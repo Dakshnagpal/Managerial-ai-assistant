@@ -7,6 +7,10 @@ services:
       - "8000:8000"
     environment:
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - MATCHES_FILE=/app/data/matches.json
+    volumes:
+      - matches_data:/app/data
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
@@ -14,7 +18,8 @@ services:
       - "3000:80"
     depends_on:
       - backend
-  
+    restart: unless-stopped
+
 
   # This is complete — nothing missing
   # this is the quick-tunnel setuyp, which gives you a random url after deploying , everytime, it doesnt reuire your cf token
@@ -35,4 +40,5 @@ services:
   #     - frontend
 ## docker run cloudflare/cloudflared:latest tunnel --no-autoupdate run --token {token_name}
 
-      
+volumes:
+  matches_data:
